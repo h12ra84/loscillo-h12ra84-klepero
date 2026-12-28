@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Loscillo... H12 ra-84  KLEPERO"
+authors:
+  - family-names: "Ricatti"
+    given-names: "Alessandro"
+version: "1.0"
+date-released: "2026-12-28"
+license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25647081"
+    description: "Public Zenodo deposit of the Kepler oscilloscope paper and Lean assembly"
+keywords:
+  - H12RA-84
+  - Kepler oscilloscope
+  - Lean 4
+  - Mathlib
+  - discrete Gram matrix
+  - Kepler equation
+  - Bessel functions
+abstract: "Interactive Kepler oscilloscope and certified Lean 4 assembly with 96 theorems. Exact discrete Gram threshold M=5, 7, or M>=9 for the basis [sin t, -cos t, sin(2t)]; Kepler inverse and moments; Bessel-Fourier coefficients. Classical mathematics, honest limits, no formal L2 SVD and no new physics claimed."

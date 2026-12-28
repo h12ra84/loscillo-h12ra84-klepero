@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loscillo... H12 ra-84  KLEPERO</title>
+<style>
+:root{color-scheme:dark;--bg:#071018;--panel:#0d1b28;--line:#24445c;--text:#eef7ff;--muted:#a9c2d4;--gold:#ffd166;--cyan:#54d8ff;--pink:#ff7ab6;--green:#7dff9a;--red:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#17334d,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+main{max-width:1040px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(2rem,7vw,4.4rem);line-height:1.05;margin:.2em 0;color:var(--gold);letter-spacing:.01em}
+h2{margin-top:0}.lead{font-size:1.12rem;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:20px 0}
+.card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px #0006}
+canvas{display:block;width:100%;height:auto;background:#04101b;border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}button{border:1px solid var(--line);background:#12283c;color:var(--text);border-radius:999px;padding:10px 14px;font:inherit;cursor:pointer}button[aria-pressed="true"]{background:var(--gold);color:#17202a;font-weight:700}
+label{display:block;margin:14px 0 6px;font-weight:650}input[type=range]{width:100%;accent-color:var(--gold)}.big{font-size:1.35rem;font-weight:750}.ok{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}a{color:var(--cyan)}code{color:var(--gold)}.note{border-left:4px solid var(--gold);padding-left:14px}
+@media(max-width:560px){main{padding:16px 10px 36px}.card{padding:14px}button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">H12RA-84 · strumento pubblico · conti veri, limite onesto</p>
+<h1>Loscillo... H12 ra-84  KLEPERO</h1>
+<p class="lead">Tre onde, un pianeta di Keplero e una soglia esatta. Tocca i pulsanti: l'oscilloscopio mostra i conti, non li inventa.</p>
+
+<section class="grid">
+<article class="card">
+<h2>1 · Le tre onde</h2>
+<canvas id="waves" width="720" height="420" aria-label="Oscilloscopio con tre onde"></canvas>
+<div class="controls" aria-label="Accendi o spegni le onde">
+<button id="toggle0" aria-pressed="true">sin t</button>
+<button id="toggle1" aria-pressed="true">−cos t</button>
+<button id="toggle2" aria-pressed="true">sin 2t</button>
+<button id="pause" aria-pressed="false">Ferma</button>
+</div>
+<p class="muted">La base è <code>[sin t, −cos t, sin(2t)]</code>. Ogni onda si accende e si spegne da sola.</p>
+</article>
+
+<article class="card">
+<h2>2 · Il pianeta di Keplero</h2>
+<canvas id="orbit" width="720" height="420" aria-label="Orbita ellittica di Keplero"></canvas>
+<label for="ecc">Forma dell'orbita: eccentricità e = <output id="eccOut">0,60</output></label>
+<input id="ecc" type="range" min="0" max="0.9" step="0.01" value="0.6">
+<p id="keplerRead" class="muted"></p>
+<p class="muted">Il pianeta risolve <code>E − e sin E = M</code> a ogni fotogramma. Vicino al Sole corre, lontano rallenta.</p>
+</article>
+</section>
+
+<section class="card">
+<h2>3 · La soglia esatta M</h2>
+<p>Prendi M punti sulla griglia <code>t = 4πk/M</code>. La matrice di Gram è esattamente <code>(M/2)I₃</code> solo per <strong>M = 5, M = 7 oppure M ≥ 9</strong>.</p>
+<label for="m">Prova M = <output id="mOut">8</output></label>
+<input id="m" type="range" min="1" max="20" step="1" value="8">
+<p id="mVerdict" class="big"></p>
+<p id="mError" class="muted"></p>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>Sei moduli Lean</h2>
+<table>
+<thead><tr><th>Modulo</th><th>Righe</th><th>Teoremi</th><th>Lemmi</th></tr></thead>
+<tbody>
+<tr><td>Discrete</td><td>480</td><td>14</td><td>4</td></tr>
+<tr><td>Kepler</td><td>629</td><td>41</td><td>9</td></tr>
+<tr><td>SpectralSVD</td><td>476</td><td>10</td><td>4</td></tr>
+<tr><td>Bessel</td><td>494</td><td>13</td><td>1</td></tr>
+<tr><td>NeuralC12</td><td>211</td><td>12</td><td>0</td></tr>
+<tr><td>SaturnPhysics</td><td>101</td><td>6</td><td>0</td></tr>
+</tbody>
+</table>
+<p><strong>96 teoremi, 18 lemmi, 31 definizioni, 2.407 righe, zero sorry.</strong></p>
+</article>
+
+<article class="card">
+<h2>Limite onesto</h2>
+<p class="note">Matematica classica nella disposizione H12RA-84. La soglia discreta esatta per questa base è la parte più specifica.</p>
+<ul>
+<li>Conti veri, pezzi classici già noti.</li>
+<li>Assemblaggio Lean certificato: 96 teoremi, zero sorry.</li>
+<li>Nessuna nuova meccanica celeste o nuova fisica rivendicata.</li>
+<li>Nessuna SVD formale su L² e nessun teorema ℤ₈₄ nel codice Lean.</li>
+</ul>
+<p>Deposito pubblico: <a href="https://doi.org/10.5281/zenodo.25647081">DOI 10.5281/zenodo.25647081</a></p>
+<p class="muted">Assistenza IA dichiarata. Pagina in un solo file, senza dipendenze esterne.</p>
+</article>
+</section>
+</main>
+<script>
+"use strict";
+const waveCanvas=document.getElementById("waves"),orbitCanvas=document.getElementById("orbit");
+const wctx=waveCanvas.getContext("2d"),octx=orbitCanvas.getContext("2d");
+const waves=[
+ {name:"sin t",color:"#54d8ff",on:true,f:t=>Math.sin(t)},
+ {name:"−cos t",color:"#ffd166",on:true,f:t=>-Math.cos(t)},
+ {name:"sin 2t",color:"#ff7ab6",on:true,f:t=>Math.sin(2*t)}
+];
+let paused=false,start=performance.now(),pausedAt=0;
+waves.forEach((wave,i)=>{
+ const button=document.getElementById("toggle"+i);
+ button.addEventListener("click",()=>{wave.on=!wave.on;button.setAttribute("aria-pressed",String(wave.on));});
+});
+const pause=document.getElementById("pause");
+pause.addEventListener("click",()=>{
+ paused=!paused;pause.textContent=paused?"Riprendi":"Ferma";pause.setAttribute("aria-pressed",String(paused));
+ if(paused)pausedAt=performance.now();else start+=performance.now()-pausedAt;
+});
+function grid(ctx,w,h){
+ ctx.strokeStyle="#17334d";ctx.lineWidth=1;
+ for(let x=0;x<=w;x+=w/12){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(let y=0;y<=h;y+=h/8){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ ctx.strokeStyle="#416b88";ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+}
+function drawWaves(now){
+ const w=waveCanvas.width,h=waveCanvas.height;wctx.clearRect(0,0,w,h);grid(wctx,w,h);
+ const phase=(now-start)/900;
+ waves.forEach(wave=>{
+  if(!wave.on)return;
+  wctx.strokeStyle=wave.color;wctx.lineWidth=5;wctx.beginPath();
+  for(let x=0;x<=w;x+=3){
+   const t=phase+(x/w)*Math.PI*4,y=h/2-wave.f(t)*h*0.34;
+   if(x===0)wctx.moveTo(x,y);else wctx.lineTo(x,y);
+  }
+  wctx.stroke();
+ });
+}
+function solveKepler(mean,e){
+ let E=mean;
+ for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-mean)/(1-e*Math.cos(E));
+ return E;
+}
+const ecc=document.getElementById("ecc"),eccOut=document.getElementById("eccOut"),keplerRead=document.getElementById("keplerRead");
+function drawOrbit(now){
+ const e=Number(ecc.value),w=orbitCanvas.width,h=orbitCanvas.height;
+ eccOut.textContent=e.toFixed(2).replace(".",",");
+ octx.clearRect(0,0,w,h);grid(octx,w,h);
+ const a=Math.min(w,h)*0.39,b=a*Math.sqrt(1-e*e),cx=w/2,cy=h/2;
+ octx.strokeStyle="#54d8ff";octx.lineWidth=4;octx.beginPath();octx.ellipse(cx,cy,a,b,0,0,Math.PI*2);octx.stroke();
+ const sunX=cx+a*e;
+ octx.fillStyle="#ffd166";octx.beginPath();octx.arc(sunX,cy,17,0,Math.PI*2);octx.fill();
+ const mean=((now-start)/2600)%(Math.PI*2),E=solveKepler(mean,e);
+ const x=cx+a*Math.cos(E),y=cy-b*Math.sin(E);
+ octx.strokeStyle="#ffd16688";octx.lineWidth=2;octx.beginPath();octx.moveTo(sunX,cy);octx.lineTo(x,y);octx.stroke();
+ octx.fillStyle="#7dff9a";octx.beginPath();octx.arc(x,y,13,0,Math.PI*2);octx.fill();
+ const sigma1=Math.sqrt(0.5+2*e*e),sigma2=Math.sqrt(0.5-e*e/2);
+ keplerRead.textContent=`M=${mean.toFixed(3)} · E=${E.toFixed(3)} · σ₁=${sigma1.toFixed(3)} · σ₂=${sigma2.toFixed(3)}`;
+}
+function frame(now){
+ if(!paused){drawWaves(now);drawOrbit(now);}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function gramDeviation(M){
+ const basis=[t=>Math.sin(t),t=>-Math.cos(t),t=>Math.sin(2*t)];
+ let sum=0;
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+  let gram=0;
+  for(let k=0;k<M;k++){const t=4*Math.PI*k/M;gram+=basis[i](t)*basis[j](t);}
+  const target=i===j?M/2:0,diff=gram-target;sum+=diff*diff;
+ }
+ return Math.sqrt(sum);
+}
+const m=document.getElementById("m"),mOut=document.getElementById("mOut"),mVerdict=document.getElementById("mVerdict"),mError=document.getElementById("mError");
+function updateM(){
+ const M=Number(m.value),exact=M===5||M===7||M>=9,error=gramDeviation(M);
+ mOut.textContent=String(M);
+ mVerdict.textContent=exact?`M=${M}: conto esatto`:`M=${M}: conto non esatto`;
+ mVerdict.className="big "+(exact?"ok":"bad");
+ mError.textContent=`Scarto di Frobenius dalla matrice (M/2)I₃: ${error.toExponential(3)}. Ricalcolato ora in pagina.`;
+}
+m.addEventListener("input",updateM);updateM();
+</script>
+</body>
+</html>
